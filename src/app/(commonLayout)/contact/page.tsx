@@ -35,7 +35,7 @@ const ContactPage = () => {
                               "@type": "ContactPoint",
                               "telephone": "+86 18926413822",
                               "contactType": "customer service",
-                              "email": "service@amkov.com",
+                              "email": "services@amkov.com",
                               "availableLanguage": ["English", "Chinese", "Spanish", "French", "German", "Japanese"]
                         }
                   ],

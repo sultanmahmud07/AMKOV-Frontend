@@ -13,9 +13,9 @@ const ContactSection = () => {
         {/* ========================================= */}
         <div className="lg:col-span-1 space-y-8">
           {/* Contact Information Card */}
-          <div 
+          <div
             className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 p-8 md:p-10 vcard"
-            itemScope 
+            itemScope
             itemType="https://schema.org/Organization"
           >
             {/* Hidden metadata tags to validate schema/hCard specifications */}
@@ -32,12 +32,12 @@ const ContactSection = () => {
                 </div>
                 <div className="flex flex-col justify-center h-12">
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">Global Sales</p>
-                  <a 
-                    href="mailto:service@amkov.com" 
+                  <a
+                    href="mailto:services@amkov.com"
                     className="text-[#023047] font-semibold hover:text-[#3A9AFF] transition-colors email"
                     itemProp="email"
                   >
-                    service@amkov.com
+                    services@amkov.com
                   </a>
                 </div>
               </div>
@@ -49,8 +49,8 @@ const ContactSection = () => {
                 </div>
                 <div className="flex flex-col justify-center h-12">
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">Call Us</p>
-                  <a 
-                    href="tel:+86 18926413822" 
+                  <a
+                    href="tel:+86 18926413822"
                     className="text-[#023047] font-semibold hover:text-[#3A9AFF] transition-colors tel"
                     itemProp="telephone"
                   >
@@ -63,10 +63,10 @@ const ContactSection = () => {
                 <div className="w-12 h-12 bg-[#3A9AFF]/10 text-[#3A9AFF] rounded-xl flex items-center justify-center shrink-0 group-hover:bg-[#3A9AFF] group-hover:text-white transition-colors duration-300">
                   <MapPin className="w-5 h-5" />
                 </div>
-                <div 
+                <div
                   className="adr"
-                  itemProp="address" 
-                  itemScope 
+                  itemProp="address"
+                  itemScope
                   itemType="https://schema.org/PostalAddress"
                 >
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">Headquarters</p>
