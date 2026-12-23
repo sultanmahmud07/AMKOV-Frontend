@@ -22,7 +22,7 @@ const cooperationData = [
     id: "distribution",
     title: "AMKOV Distribution",
     description: "In addition to OEM and ODM services, we offer the opportunity to distribute our own AMKOV brand. AMKOV cameras are known for their excellent performance and reliability, trusted by consumers worldwide. We provide full support to help global distributors succeed in their local markets.",
-    href: "/solution#distribution",
+    href: "/become-a-distributor",
     image: "/home/cooperation/3.jpg",
   },
 ];

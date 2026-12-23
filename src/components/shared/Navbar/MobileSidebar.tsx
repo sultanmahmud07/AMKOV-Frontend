@@ -10,6 +10,7 @@ import {
       Download,
       HandHelping,
       Newspaper,
+      Store,
 } from "lucide-react";
 import Image from "next/image";
 import GoogleTranslate from "../GoogleTranslate/GoogleTranslate";
@@ -123,6 +124,14 @@ const MobileSidebar = ({ isOpen, onClose }: MobileSidebarProps) => {
                               >
                                     <MessageSquareDot size={18} className="text-gray-400" />
                                     Solution
+                              </Link>
+                              <Link
+                                    href="/become-a-distributor"
+                                    onClick={onClose}
+                                    className="flex items-center gap-3 text-base font-bold text-[#023047] p-3 rounded-xl hover:bg-[#F4F7F9] hover:text-[#3A9AFF] transition-colors"
+                              >
+                                    <Store size={18} className="text-gray-400" />
+                                    Distribution
                               </Link>
                               {/* Static Link: Contact */}
                               <Link

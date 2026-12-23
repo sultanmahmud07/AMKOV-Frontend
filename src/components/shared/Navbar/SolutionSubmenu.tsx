@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 const solutionLinks = [
       { name: "OEM Solution", href: "/solution#oem" },
       { name: "ODM Solution", href: "/solution#odm" },
-      { name: "AMKOV Distribution", href: "/solution#distribution" },
+      { name: "AMKOV Distribution", href: "/become-a-distributor" },
 ];
 
 export default function SolutionSubmenu() {

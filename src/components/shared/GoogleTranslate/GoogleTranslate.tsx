@@ -107,7 +107,7 @@ const GoogleTranslate = () => {
       />
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2 bg-[#f0f4f8] hover:bg-[#e2e8f0] text-[#475569] px-4 py-2 rounded-full text-sm font-semibold transition-colors border border-transparent shadow-sm"
+        className="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-1.5 bg-[#f0f4f8] hover:bg-[#e2e8f0] text-[#475569] px-3 py-1.5 rounded-full text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors border border-transparent shadow-sm cursor-pointer"
       >
         <div className="flex items-center gap-2">
           <span className="text-base leading-none">{currentLang.flag}</span>

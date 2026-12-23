@@ -60,6 +60,7 @@ const Navbar = (props: Props) => {
     { href: "/", label: "HOME", role: "PUBLIC" },
     { href: "/products", label: "PRODUCTS", role: "PUBLIC", hasDropdown: true },
     { href: "/solution", label: "Solution", role: "PUBLIC", hasDropdown: false },
+    { href: "/become-a-distributor", label: "Distribution", role: "PUBLIC" },
     { href: "/about", label: "About", role: "PUBLIC", hasDropdown: false },
     { href: "/download", label: "Download", role: "PUBLIC" },
     { href: "/news", label: "News", role: "PUBLIC" },
@@ -73,8 +74,8 @@ const Navbar = (props: Props) => {
       {/* 1. TOP BAR (Promos & Quick Links) */}
       {/* ========================================= */}
       <div className="hidden lg:block bg-[#3A9AFF] text-white text-xs py-2">
-        <div className="main-container flex justify-between items-center">
-          <p>OEM Manufacturing • ODM Development • Bulk Supply — Serving 50+ Countries Worldwide</p>
+        <div className="w-[96%] max-w-[1560px] mx-auto px-2 sm:px-3 flex justify-between items-center gap-4">
+          <p className="truncate">OEM Manufacturing • ODM Development • Bulk Supply — Serving 50+ Countries Worldwide</p>
           <div className="flex items-center gap-4 font-medium">
             <Link href="/news" className="hover:text-[#023047] transition">New Article</Link>
             <span className="w-px h-3 bg-white/50"></span>
@@ -106,7 +107,7 @@ const Navbar = (props: Props) => {
       {/* ========================================= */}
 
       {/* Placeholder div prevents page content from jumping up when navbar becomes fixed */}
-      {isSticky && <div className="h-20 w-full hidden lg:block"></div>}
+      {isSticky && <div className="h-[68px] w-full hidden lg:block"></div>}
 
       <div
         className={`w-full bg-white transition-all duration-300 border-b border-gray-100 ${isSticky
@@ -114,29 +115,29 @@ const Navbar = (props: Props) => {
           : "relative z-40 shadow-sm"
           }`}
       >
-        <div className="main-container py-5 flex justify-between items-center gap-8">
+        <div className="w-[96%] max-w-[1560px] mx-auto px-2 sm:px-3 py-3.5 flex justify-between items-center gap-3 xl:gap-6">
 
           {/* Logo */}
           <div className="shrink-0 z-50">
-            <Link href="/">
+            <Link href="/" className="block">
               <Image
                 src="/logo/logo.png"
                 alt="Amkov Logo"
-                width={160}
-                height={50}
-                className="h-10 w-auto"
+                width={150}
+                height={46}
+                className="h-9 xl:h-10 w-auto"
               />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:block">
-            <nav className="flex items-center gap-5 h-full">
+          <div className="hidden lg:flex items-center justify-center min-w-0">
+            <nav className="flex items-center gap-1 xl:gap-2.5 h-full">
               {navigationLinks.map((link, index) => (
-                <div key={index} className="group h-full flex items-center">
+                <div key={index} className="group h-full flex items-center shrink-0">
                   <NavLink
                     href={link.href}
-                    className="flex items-center gap-1 text-sm font-bold text-[#023047] hover:text-[#3A9AFF] uppercase transition-colors duration-300 h-full"
+                    className="flex items-center gap-1 text-xs xl:text-[13px] tracking-wide font-bold text-[#023047] hover:text-[#3A9AFF] uppercase transition-colors duration-300 h-full whitespace-nowrap"
                   >
                     {link.label}
                     {link.hasDropdown && (
@@ -167,21 +168,23 @@ const Navbar = (props: Props) => {
           </div>
 
           {/* Action Icons - Desktop */}
-          <div className="hidden lg:flex items-center gap-6 text-[#023047]">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0 text-[#023047]">
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="search-button cursor-pointer hover:text-[#3A9AFF] transition"
+              aria-label="Toggle search"
+              className="search-button cursor-pointer p-1.5 hover:text-[#3A9AFF] transition"
             >
-              {isSearchOpen ? <Search size={24} strokeWidth={1.5} className="text-primary" /> : <Search size={24} strokeWidth={1.5} />}
+              {isSearchOpen ? <Search size={21} strokeWidth={1.75} className="text-primary" /> : <Search size={21} strokeWidth={1.75} />}
             </button>
             {accessToken ? (
               <UserProfileMenu userInfo={userInfo} />
             ) : (
               <button
                 onClick={() => setIsLoginModalOpen(true)}
-                className="hover:text-[#3A9AFF] transition cursor-pointer"
+                aria-label="Open login modal"
+                className="p-1.5 hover:text-[#3A9AFF] transition cursor-pointer"
               >
-                <User size={24} strokeWidth={1.5} />
+                <User size={21} strokeWidth={1.75} />
               </button>
             )}
 
@@ -223,7 +226,7 @@ const Navbar = (props: Props) => {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="absolute top-full left-0 w-full bg-white shadow-xl  border-t border-gray-100 z-40"
             >
-              <div className="main-container flex items-center justify-center gap-4 py-4">
+              <div className="w-[96%] max-w-[1560px] mx-auto px-2 sm:px-3 flex items-center justify-center gap-4 py-4">
                 {/* Pass onClose if your SearchBar accepts it to close the menu on submit */}
                 <SearchBar />
                 <button
