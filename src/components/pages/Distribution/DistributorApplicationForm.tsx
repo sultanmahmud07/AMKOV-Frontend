@@ -371,45 +371,22 @@ export default function DistributorApplicationForm({
       setIsSubmitting(true);
       setSubmitError(null);
 
-      const selectedModelNames = products
-        .filter((p) => values.selectedProductIds.includes(p._id))
-        .map((p) => p.name);
-
-      const formattedMessage = [
-        "[DISTRIBUTOR APPLICATION]",
-        `Company: ${values.company.trim()}`,
-        `Contact: ${values.contactName.trim()}`,
-        `Work Email: ${values.workEmail.trim()}`,
-        `Phone / WhatsApp: ${values.phone.trim() || "Not provided"}`,
-        `Country / Target Market: ${values.country.trim()}`,
-        `Primary Sales Channel: ${values.channel}`,
-        `Product Categories: ${
-          values.selectedCategories.length > 0
-            ? values.selectedCategories.join(", ")
-            : "None selected"
-        }`,
-        `Specific Models: ${
-          selectedModelNames.length > 0
-            ? selectedModelNames.join(", ")
-            : "None selected"
-        }`,
-        `Estimated Initial Quantity: ${values.estimatedQuantity}`,
-        `Delivery Need & Notes: ${values.deliveryNeed.trim()}`,
-        `Consent Confirmed: Yes`,
-      ].join("\n");
-
       const payload = {
-        name: `${values.contactName.trim()} (${values.company.trim()})`,
-        email: values.workEmail.trim(),
-        phone: values.phone.trim() || "Not provided",
-        message: formattedMessage,
-        inquiryType:
-          values.selectedProductIds.length > 0 ? "PRODUCT" : "GENERAL",
+        company: values.company.trim(),
+        contactName: values.contactName.trim(),
+        workEmail: values.workEmail.trim(),
+        phone: values.phone.trim(),
+        country: values.country.trim(),
+        channel: values.channel,
+        selectedCategories: values.selectedCategories,
         products: values.selectedProductIds,
+        estimatedQuantity: values.estimatedQuantity,
+        deliveryNeed: values.deliveryNeed.trim(),
+        consent: values.consent,
       };
 
       const response = await axios.post(
-        `${BASEURL || "https://api.amkov.com/api/v1"}/contact/create`,
+        `${BASEURL || "https://api.amkov.com/api/v1"}/distributor-application/create`,
         payload
       );
 

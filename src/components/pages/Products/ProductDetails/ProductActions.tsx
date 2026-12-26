@@ -6,13 +6,28 @@ import {
       Instagram,
       Link2,
       Mail,
+      Eye,
+      Download,
 } from "lucide-react";
 import SendQuoteModal from "@/components/module/Product/SendQuoteModal";
 import { toast } from "sonner";
 import { IProduct } from "@/types/product.interface";
+import { BASEURL } from "@/utils/constant";
 
 const ProductActions = ({ product }: { product?: IProduct }) => {
       const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+
+      const apiBase = BASEURL || "https://api.amkov.com/api/v1";
+      const manualViewUrl = product?.userManual
+            ? product.slug
+                  ? `${apiBase}/product/${product.slug}/manual`
+                  : product.userManual
+            : undefined;
+      const manualDownloadUrl = product?.userManual
+            ? product.slug
+                  ? `${apiBase}/product/${product.slug}/manual?download=1`
+                  : product.userManual
+            : undefined;
       // =========================================
       // SOCIAL SHARE HANDLER
       // =========================================
@@ -145,6 +160,31 @@ const ProductActions = ({ product }: { product?: IProduct }) => {
 
                               </div>
                         </div>
+
+                        {/* ========================================= */}
+                        {/* USER MANUAL ACTIONS (View & Download) */}
+                        {/* ========================================= */}
+                        {manualViewUrl && manualDownloadUrl && (
+                              <div className="flex items-center flex-wrap gap-2.5">
+                                    <a
+                                          href={manualViewUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#023047]/20 bg-white text-[#023047] hover:border-[#3A9AFF] hover:text-[#3A9AFF] text-xs font-bold uppercase tracking-wide transition-colors shadow-xs"
+                                    >
+                                          <Eye size={14} aria-hidden="true" />
+                                          <span>View Manual</span>
+                                    </a>
+                                    <a
+                                          href={manualDownloadUrl}
+                                          download={`${product?.slug || "amkov-product"}-user-manual.pdf`}
+                                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#023047] hover:bg-[#3A9AFF] text-white text-xs font-bold uppercase tracking-wide transition-colors shadow-xs"
+                                    >
+                                          <Download size={14} aria-hidden="true" />
+                                          <span>Download</span>
+                                    </a>
+                              </div>
+                        )}
 
                         {/* Inject custom animations safely into the page */}
                         <style dangerouslySetInnerHTML={{

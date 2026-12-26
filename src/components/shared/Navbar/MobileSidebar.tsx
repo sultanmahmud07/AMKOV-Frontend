@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import {
+      ArrowUpRight,
       X,
       Package,
       Info,
@@ -125,14 +126,6 @@ const MobileSidebar = ({ isOpen, onClose }: MobileSidebarProps) => {
                                     <MessageSquareDot size={18} className="text-gray-400" />
                                     Solution
                               </Link>
-                              <Link
-                                    href="/become-a-distributor"
-                                    onClick={onClose}
-                                    className="flex items-center gap-3 text-base font-bold text-[#023047] p-3 rounded-xl hover:bg-[#F4F7F9] hover:text-[#3A9AFF] transition-colors"
-                              >
-                                    <Store size={18} className="text-gray-400" />
-                                    Distribution
-                              </Link>
                               {/* Static Link: Contact */}
                               <Link
                                     href="/download"
@@ -170,7 +163,20 @@ const MobileSidebar = ({ isOpen, onClose }: MobileSidebarProps) => {
                                     Contact
                               </Link>
                         </div>
-                        <div className="p-3">
+                        <div className="p-4 border-t border-gray-100 space-y-3 bg-[#F8FAFC]">
+                              <Link
+                                    href="/become-a-distributor"
+                                    onClick={onClose}
+                                    className="group relative overflow-hidden w-full flex items-center justify-center gap-2 rounded-full bg-[#023047] hover:bg-[#3A9AFF] text-white px-4 py-2.5 text-sm font-bold uppercase tracking-wide shadow-sm transition-all duration-300"
+                              >
+                                    <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                                          <span className="absolute inline-flex h-full w-full rounded-full bg-[#3A9AFF] group-hover:bg-white opacity-75 animate-ping motion-reduce:animate-none" />
+                                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3A9AFF] group-hover:bg-white transition-colors" />
+                                    </span>
+                                    <Store size={16} aria-hidden="true" />
+                                    <span>Distribution</span>
+                                    <ArrowUpRight size={15} aria-hidden="true" />
+                              </Link>
                               <GoogleTranslate />
                         </div>
 

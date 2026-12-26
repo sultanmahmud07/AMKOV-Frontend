@@ -2,9 +2,10 @@
 import Image from "next/image";
 import NavLink from "./NavLink";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { IUser } from "@/types/user.interface";
 import UserProfileMenu from "./UserProfileMenu";
-import { Search, Menu, ChevronDown, User, X, Linkedin, Instagram, Twitter, Facebook } from "lucide-react";
+import { ArrowUpRight, Search, Menu, ChevronDown, User, X, Linkedin, Instagram, Twitter, Facebook } from "lucide-react";
 import Link from "next/link";
 import MegaMenu from "./MegaMenu";
 import ProductSubmenu from "./ProductSubmenu";
@@ -30,6 +31,9 @@ const Navbar = (props: Props) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false); // New state for Search Box
 
   const { products, accessToken, userInfo } = props;
+  const pathname = usePathname();
+  const isDistributionActive =
+    pathname === "/become-a-distributor" || pathname === "/distribution";
 
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
@@ -60,7 +64,6 @@ const Navbar = (props: Props) => {
     { href: "/", label: "HOME", role: "PUBLIC" },
     { href: "/products", label: "PRODUCTS", role: "PUBLIC", hasDropdown: true },
     { href: "/solution", label: "Solution", role: "PUBLIC", hasDropdown: false },
-    { href: "/become-a-distributor", label: "Distribution", role: "PUBLIC" },
     { href: "/about", label: "About", role: "PUBLIC", hasDropdown: false },
     { href: "/download", label: "Download", role: "PUBLIC" },
     { href: "/news", label: "News", role: "PUBLIC" },
@@ -168,7 +171,7 @@ const Navbar = (props: Props) => {
           </div>
 
           {/* Action Icons - Desktop */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0 text-[#023047]">
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 shrink-0 text-[#023047]">
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Toggle search"
@@ -194,6 +197,46 @@ const Navbar = (props: Props) => {
             {/* <LanguageSwitcher /> */}
 
             <GoogleTranslate />
+
+            <span className="h-5 w-px bg-gray-200" aria-hidden="true" />
+
+            <Link
+              href="/become-a-distributor"
+              aria-current={isDistributionActive ? "page" : undefined}
+              className={`group relative overflow-hidden inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs xl:text-[13px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-300 shadow-sm hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#023047] ${
+                isDistributionActive
+                  ? "bg-[#3A9AFF] text-white ring-4 ring-[#3A9AFF]/25 shadow-[0_4px_16px_rgba(58,154,255,0.35)]"
+                  : "bg-[#023047] text-white hover:bg-[#3A9AFF] hover:shadow-[0_4px_16px_rgba(58,154,255,0.3)]"
+              }`}
+            >
+              {/* Subtle hover light sweep */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[320%] motion-reduce:hidden"
+              />
+
+              {/* Live active pulsing dot */}
+              <span className="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                <span
+                  className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping motion-reduce:animate-none ${
+                    isDistributionActive ? "bg-white" : "bg-[#3A9AFF] group-hover:bg-white"
+                  }`}
+                />
+                <span
+                  className={`relative inline-flex h-2 w-2 rounded-full transition-colors duration-300 ${
+                    isDistributionActive ? "bg-white" : "bg-[#3A9AFF] group-hover:bg-white"
+                  }`}
+                />
+              </span>
+
+              <span className="relative z-10">Distribution</span>
+              <ArrowUpRight
+                size={15}
+                strokeWidth={2.25}
+                aria-hidden="true"
+                className="relative z-10 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
           </div>
 
           {/* Action Icons - Mobile */}

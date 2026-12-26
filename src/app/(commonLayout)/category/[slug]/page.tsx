@@ -19,13 +19,47 @@ export const generateMetadata = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const category = await getCategoryProductsForMetadata(slug);
+  const response = await getCategoryProductsForMetadata(slug);
+  const category = response?.data;
+
+  if (!category) {
+    return {
+      title: "Category Not Found | AMKOV",
+      description: "Browse AMKOV digital camera categories for OEM, ODM, and wholesale supply.",
+      robots: {
+        index: false,
+        follow: false,
+      },
+      alternates: {
+        canonical: `/category/${slug}`,
+      },
+    };
+  }
+
+  const title = category.metaTitle?.trim() || `${category.name} | AMKOV`;
+  const description =
+    category.metaDescription?.trim() ||
+    category.description?.trim() ||
+    `Explore ${category.name} digital cameras from AMKOV.`;
+  const images = category.thumbnail
+    ? [category.thumbnail]
+    : ["https://www.amkov.com/logo/logo.png"];
 
   return {
-    title: category?.data?.name,
-    description: category?.data?.description,
+    title,
+    description,
     openGraph: {
-      images: ['/some-specific-page-image.jpg', ...category?.data?.thumbnail ? [category.data.thumbnail] : []],
+      title,
+      description,
+      type: "website",
+      url: `https://www.amkov.com/category/${slug}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images,
     },
     alternates: {
       canonical: `/category/${slug}`,

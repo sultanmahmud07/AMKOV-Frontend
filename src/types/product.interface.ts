@@ -3,6 +3,8 @@ export interface ICategory {
   name: string;
   slug: string;
   description?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   thumbnail?: string;
   order?: string; 
   visibility?: boolean; 
@@ -36,6 +38,11 @@ export interface ISpecification {
   value: string;
 }
 
+export interface IProductFaq {
+  question: string;
+  answer: string;
+}
+
 export interface IVariation {
   color: string;
   stock: number;
@@ -50,8 +57,10 @@ export interface IProduct {
   metaTitle: string;
   metaDescription: string;
   specifications: ISpecification[];
+  faqs?: IProductFaq[];
   images: string[];
   video?: string;
+  userManual?: string;
   deleteImages: string[];
   isFeatured: boolean;
   isMenu: boolean;

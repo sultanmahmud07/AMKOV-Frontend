@@ -4,103 +4,15 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Send, Headset, LayoutGrid } from 'lucide-react';
+import { ArrowRight, Star, Send, Headset } from 'lucide-react';
 import TopBanner from './TopBanner';
+import { ICategory, IProduct } from '@/types/product.interface';
 
-// --- MOCK DATA ---
-const categoryData = [
-  {
-    id: "optical-zoom",
-    title: "Optical Zoom Camera",
-    description: "Long-range photography with crystal clear optical detail and precision.",
-    image: "/category/1.jpg",
-    href: "/shop/optical-zoom",
-    itemCount: 12,
-  },
-  {
-    id: "digital-zoom",
-    title: "Digital Zoom Camera",
-    description: "Compact and efficient digital scaling for everyday capture.",
-    image: "/category/2.jpg",
-    href: "/shop/digital-zoom",
-    itemCount: 8,
-  },
-  {
-    id: "v-log",
-    title: "V-Log Camera",
-    description: "Designed for content creators with external mic support.",
-    image: "/category/3.jpg",
-    href: "/shop/v-log",
-    itemCount: 15,
-  },
-  {
-    id: "video-cam",
-    title: "Video Camera",
-    description: "High-definition camcorders for capturing moving moments.",
-    image: "/category/4.jpg",
-    href: "/shop/video",
-    itemCount: 6,
-  },
-  {
-    id: "waterproof",
-    title: "Waterproof Camera",
-    description: "Rugged, submersible gear for adventure photography.",
-    image: "/category/5.jpg",
-    href: "/shop/waterproof",
-    itemCount: 9,
-  },
-  {
-    id: "instant-print",
-    title: "Instant Print Camera",
-    description: "Snap and share immediately with built-in thermal printing.",
-    image: "/category/6.jpg",
-    href: "/shop/instant-print",
-    itemCount: 4,
-  }
-];
-
-const popularProducts = [
-  {
-    id: "p1",
-    name: "AMKOV 4K V-Log Master",
-    price: "$247.00",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=200&auto=format&fit=crop",
-    href: "/products/1"
-  },
-  {
-    id: "p2",
-    name: "CD-M01 Instant Print",
-    price: "$85.00",
-    rating: 4,
-    image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=200&auto=format&fit=crop",
-    href: "/products/2"
-  },
-  {
-    id: "p2",
-    name: "CD-M01 Instant Print",
-    price: "$85.00",
-    rating: 4,
-    image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=200&auto=format&fit=crop",
-    href: "/products/2"
-  },
-  {
-    id: "p2",
-    name: "CD-M01 Instant Print",
-    price: "$85.00",
-    rating: 4,
-    image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=200&auto=format&fit=crop",
-    href: "/products/2"
-  },
-  {
-    id: "p3",
-    name: "Kids Creative Cam",
-    price: "$16.00",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=200&auto=format&fit=crop",
-    href: "/products/3"
-  }
-];
+interface CategoriesProps {
+  categories: ICategory[];
+  categoryCounts: Record<string, number>;
+  trendingProducts: IProduct[];
+}
 
 // --- FRAMER MOTION VARIANTS ---
 const containerVariants = {
@@ -120,7 +32,11 @@ const sidebarVariants = {
 // =========================================
 // 2. MAIN PAGE COMPONENT
 // =========================================
-const Categories = () => {
+const Categories = ({
+  categories = [],
+  categoryCounts = {},
+  trendingProducts = [],
+}: CategoriesProps) => {
   return (
     <div className="min-h-screen bg-[#F0F4F8] pb-10 md:pb-24">
       <TopBanner />
@@ -147,28 +63,37 @@ const Categories = () => {
               </h3>
               
               <div className="flex flex-col gap-6 relative z-10">
-                {popularProducts.map((product) => (
-                  <Link href={product.href} key={product.id} className="flex items-center gap-4 group">
-                    <div className="relative w-16 h-16 bg-gray-100 shrink-0 [clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] overflow-hidden">
-                      <Image 
-                        src={product.image} alt={product.name} fill 
-                        className="object-cover group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500" 
-                      />
-                    </div>
-                    <div className="flex flex-col">
-                      <h4 className="text-[13px] font-bold text-[#023047] group-hover:text-[#3A9AFF] transition-colors line-clamp-2 leading-tight mb-1">
-                        {product.name}
-                      </h4>
-                      <div className="flex items-center justify-between mt-1">
-                        <span className="text-[15px] font-black text-[#023047]">{product.price}</span>
-                        <div className="flex items-center gap-0.5">
-                          <Star size={12} className="fill-[#3A9AFF] text-[#3A9AFF]" />
-                          <span className="text-xs font-bold text-gray-500 ml-1">{product.rating}.0</span>
+                {trendingProducts.length === 0 ? (
+                  <p className="text-sm text-gray-400">No trending gear available right now.</p>
+                ) : (
+                  trendingProducts.map((product) => (
+                    <Link href={`/products/${product.slug}`} key={product._id} className="flex items-center gap-4 group">
+                      <div className="relative w-16 h-16 bg-gray-100 shrink-0 [clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] overflow-hidden">
+                        <Image 
+                          src={product.images?.[0] || "/default.png"}
+                          alt={product.name}
+                          fill
+                          sizes="64px"
+                          className="object-cover group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500" 
+                        />
+                      </div>
+                      <div className="flex flex-col min-w-0 flex-1">
+                        <h4 className="text-[13px] font-bold text-[#023047] group-hover:text-[#3A9AFF] transition-colors line-clamp-2 leading-tight mb-1">
+                          {product.name}
+                        </h4>
+                        <div className="flex items-center justify-between mt-1">
+                          <span className="text-[15px] font-black text-[#023047]">
+                            ${product.basePrice ? product.basePrice.toFixed(2) : "0.00"}
+                          </span>
+                          <div className="flex items-center gap-0.5">
+                            <Star size={12} className="fill-[#3A9AFF] text-[#3A9AFF]" />
+                            <span className="text-xs font-bold text-gray-500 ml-1">5.0</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
 
@@ -188,9 +113,12 @@ const Categories = () => {
                 <p className="text-slate-400 text-sm mb-8 font-light">
                   Partner with AMKOV for custom manufacturing and exclusive volume pricing.
                 </p>
-                <button className="w-full py-4 bg-[#3A9AFF] hover:bg-white hover:text-[#023047] text-white font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3 transition-all duration-300 [clip-path:polygon(0_0,95%_0,100%_50%,95%_100%,0_100%)] pl-2 pr-4">
+                <Link
+                  href="/contact"
+                  className="w-full py-4 bg-[#3A9AFF] hover:bg-white hover:text-[#023047] text-white font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3 transition-all duration-300 [clip-path:polygon(0_0,95%_0,100%_50%,95%_100%,0_100%)] pl-2 pr-4"
+                >
                   Request Quote <Send size={16} />
-                </button>
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -204,54 +132,62 @@ const Categories = () => {
             animate="show"
             className="order-1 lg:order-2 lg:col-span-8 xl:col-span-9 grid grid-cols-1 xl:grid-cols-2 gap-5 md:gap-8"
           >
-            {categoryData.map((category) => (
-              <motion.div key={category.id} variants={itemVariants}>
-                <Link
-                  href="/products?category=optical-zoom"
-                  className="group relative flex flex-col sm:flex-row bg-white overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_rgba(58,154,255,0.15)] transition-all duration-500 h-full min-h-[220px]"
-                >
-                  {/* Background Abstract Vector (Visible on right side behind text) */}
-                  <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none overflow-hidden">
-                    <svg viewBox="0 0 100 100" className="w-full h-full transform translate-x-10 scale-150 group-hover:rotate-12 transition-transform duration-1000">
-                      <polygon points="50,0 100,25 100,75 50,100 0,75 0,25" fill="currentColor" />
-                    </svg>
-                  </div>
+            {categories.length === 0 ? (
+              <div className="xl:col-span-2 bg-white rounded-2xl p-12 text-center text-gray-500 shadow-xs">
+                No camera categories found right now.
+              </div>
+            ) : (
+              categories.map((category) => {
+                const count = categoryCounts[category._id] || 0;
+                return (
+                  <motion.div key={category._id} variants={itemVariants}>
+                    <Link
+                      href={`/category/${category.slug}`}
+                      className="group relative flex flex-col sm:flex-row bg-white overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_rgba(58,154,255,0.15)] transition-all duration-500 h-full min-h-[220px]"
+                    >
+                      {/* Background Abstract Vector (Visible on right side behind text) */}
+                      <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.03] pointer-events-none overflow-hidden">
+                        <svg viewBox="0 0 100 100" className="w-full h-full transform translate-x-10 scale-150 group-hover:rotate-12 transition-transform duration-1000">
+                          <polygon points="50,0 100,25 100,75 50,100 0,75 0,25" fill="currentColor" />
+                        </svg>
+                      </div>
 
-                  {/* Image Left Side - WITH ANGULAR CLIP PATH */}
-                  {/* On Mobile: Bottom is slanted. On Desktop: Right side is slanted inward */}
-                  <div className="relative w-full sm:w-[45%] h-[200px] sm:h-auto shrink-0 bg-gray-900 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] z-10 transition-all duration-500 group-hover:sm:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
-                    <Image
-                      src={category.image}
-                      alt={category.title}
-                      fill
-                      className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
-                      sizes="(max-width: 640px) 100vw, 300px"
-                    />
-                    
-                    {/* Floating Item Count on Image */}
-                    <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-sm border border-white/20">
-                      {category.itemCount} Items
-                    </div>
-                  </div>
+                      {/* Image Left Side - WITH ANGULAR CLIP PATH */}
+                      <div className="relative w-full sm:w-[45%] h-[200px] sm:h-auto shrink-0 bg-gray-900 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)] z-10 transition-all duration-500 group-hover:sm:[clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
+                        <Image
+                          src={category.thumbnail || "/default.png"}
+                          alt={category.name}
+                          fill
+                          className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+                          sizes="(max-width: 640px) 100vw, 300px"
+                        />
+                        
+                        {/* Floating Item Count on Image */}
+                        <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-sm border border-white/20">
+                          {count} {count === 1 ? "Item" : "Items"}
+                        </div>
+                      </div>
 
-                  {/* Content Right Side */}
-                  <div className="p-6 md:p-8 flex flex-col justify-center grow relative z-20 sm:-ml-4">
-                    <h3 className="text-xl md:text-2xl font-black text-[#023047] mb-3 group-hover:text-[#3A9AFF] transition-colors leading-tight uppercase tracking-tight">
-                      {category.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-8 relative z-10">
-                      {category.description}
-                    </p>
+                      {/* Content Right Side */}
+                      <div className="p-6 md:p-8 flex flex-col justify-center grow relative z-20 sm:-ml-4">
+                        <h3 className="text-xl md:text-2xl font-black text-[#023047] mb-3 group-hover:text-[#3A9AFF] transition-colors leading-tight uppercase tracking-tight">
+                          {category.name}
+                        </h3>
+                        <p className="text-gray-500 text-sm leading-relaxed mb-8 relative z-10 line-clamp-3">
+                          {category.description || "Explore specialized AMKOV camera models in this category."}
+                        </p>
 
-                    {/* Tech Arrow Link */}
-                    <div className="flex items-center text-[#023047] group-hover:text-[#3A9AFF] font-black text-xs uppercase tracking-widest mt-auto transition-colors">
-                      <span className="border-b-2 border-transparent group-hover:border-[#3A9AFF] pb-1 transition-all">Explore</span>
-                      <ArrowRight size={18} className="ml-3 transform group-hover:translate-x-3 transition-transform duration-300" />
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                        {/* Tech Arrow Link */}
+                        <div className="flex items-center text-[#023047] group-hover:text-[#3A9AFF] font-black text-xs uppercase tracking-widest mt-auto transition-colors">
+                          <span className="border-b-2 border-transparent group-hover:border-[#3A9AFF] pb-1 transition-all">Explore</span>
+                          <ArrowRight size={18} className="ml-3 transform group-hover:translate-x-3 transition-transform duration-300" />
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })
+            )}
           </motion.div>
 
         </div>
